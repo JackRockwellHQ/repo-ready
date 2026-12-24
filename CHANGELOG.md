@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Report optional GitHub sponsorship configuration (`.github/FUNDING.yml`)
+  without changing the 100-point readiness score.
+
 ## [0.1.0] - 2026-12-23
 
 ### Added

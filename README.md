@@ -57,6 +57,7 @@ repo-ready check: /home/you/my-project
   [PASS] Tests present (10/10)
   [PASS] .gitignore present (3/3)
   [MISS] CHANGELOG present (0/2)
+  [INFO] FUNDING.yml not present (optional)
 
 Score: 53/100  [###########---------]
 
@@ -121,12 +122,16 @@ Groups commits since a tag/ref (default: latest tag) by
 | CHANGELOG | 2 |
 | **Total** | **100** |
 
+The presence of `.github/FUNDING.yml` is also reported as an optional
+sponsorship signal. It is informational and does not affect the readiness
+score or `--min-score` gate.
+
 ## Roadmap
 
 - [ ] Publish to PyPI
 - [ ] Config file (`.repo-ready.toml`) to enable/disable checks and reweight scores
 - [ ] More checks: README badges, examples directory, `pyproject.toml` metadata,
-      funding file, code owners
+      code owners
 - [ ] `init --license MIT` to generate a license with your name and year
 - [ ] Check a remote GitHub repository by URL (opt-in, via the GitHub API)
 

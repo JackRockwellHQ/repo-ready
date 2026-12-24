@@ -43,7 +43,8 @@ class Report:
 
     @property
     def missing(self) -> list[Check]:
-        return [check for check in self.checks if not check.passed]
+        # Zero-point checks are informational; missing them does not affect readiness.
+        return [check for check in self.checks if check.points > 0 and not check.passed]
 
     def to_dict(self) -> dict:
         return {
@@ -264,6 +265,13 @@ def evaluate(path: str | Path) -> Report:
             _find_prefixed(root_files, ("changelog",)) is not None,
             "Add CHANGELOG.md and note user-visible changes per release.",
         ),
+        Check(
+            "funding",
+            "FUNDING.yml",
+            0,
+            (root / ".github" / "FUNDING.yml").is_file(),
+            "Optionally add .github/FUNDING.yml to advertise sponsorship links.",
+        ),
     ]
     return Report(path=str(root), checks=checks)
 
@@ -274,6 +282,10 @@ def render_text(report: Report) -> str:
     lines.append(f"repo-ready check: {report.path}")
     lines.append("")
     for check in report.checks:
+        if check.points == 0:
+            status = "present" if check.passed else "not present"
+            lines.append(f"  [INFO] {check.label} {status} (optional)")
+            continue
         mark = "PASS" if check.passed else "MISS"
         lines.append(f"  [{mark}] {check.label} ({check.earned}/{check.points})")
     lines.append("")
