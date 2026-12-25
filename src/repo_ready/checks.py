@@ -268,6 +268,25 @@ def evaluate(path: str | Path) -> Report:
     return Report(path=str(root), checks=checks)
 
 
+def render_badge(report: Report) -> dict:
+    """Return the Shields.io endpoint JSON for this report's score."""
+    percentage = 100 * report.score / report.max_score if report.max_score else 0
+    if percentage >= 90:
+        color = "brightgreen"
+    elif percentage >= 70:
+        color = "green"
+    elif percentage >= 40:
+        color = "yellow"
+    else:
+        color = "red"
+    return {
+        "schemaVersion": 1,
+        "label": "repo readiness",
+        "message": f"{report.score}/{report.max_score}",
+        "color": color,
+    }
+
+
 def render_text(report: Report) -> str:
     """Render a human-readable report."""
     lines: list[str] = []

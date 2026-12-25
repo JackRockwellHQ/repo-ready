@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `repo-ready badge` — emit a Shields.io endpoint JSON payload for the
+  readiness score, suitable for publishing from CI.
+
 ## [0.1.0] - 2026-12-23
 
 ### Added

@@ -70,6 +70,23 @@ Use `--json` for machine-readable output, and `--min-score N` in CI to fail
 the build when readiness drops below `N` (for example, this project's own
 CI requires a score of 100).
 
+### `badge` — output a Shields.io endpoint payload
+
+```bash
+repo-ready badge [path]
+repo-ready badge . > readiness.json
+```
+
+This uses the same score as `check` and emits only a JSON object with
+`schemaVersion`, `label`, `message` (score / maximum), and `color`.
+The colors are red below 40%, yellow from 40%, green from 70%, and
+brightgreen from 90%.
+
+Publish `readiness.json` to a publicly reachable HTTPS URL, then use a
+[Shields.io endpoint badge](https://shields.io/badges/endpoint-badge) with
+that URL. Run the command again in CI to refresh the published JSON as
+the repository changes. The command itself requires no network access.
+
 ### `init` — generate the missing starter files
 
 ```bash

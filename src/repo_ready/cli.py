@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
-from .checks import evaluate, render_text
+from .checks import evaluate, render_badge, render_text
 from .init_files import init_repo, render_actions
 from .release_notes import GitError, generate
 
@@ -36,6 +36,11 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="N",
         help="Exit non-zero if the score is below N (default: 0, never fails).",
     )
+
+    badge = subparsers.add_parser(
+        "badge", help="Emit Shields.io endpoint JSON for the readiness score."
+    )
+    badge.add_argument("path", nargs="?", default=".", help="Repository path (default: .)")
 
     init = subparsers.add_parser(
         "init", help="Generate missing starter files (never overwrites)."
@@ -79,6 +84,10 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print(render_text(report))
         return 0 if report.score >= args.min_score else 1
+
+    if args.command == "badge":
+        print(json.dumps(render_badge(evaluate(args.path)), indent=2))
+        return 0
 
     if args.command == "init":
         actions = init_repo(args.path, dry_run=args.dry_run)
